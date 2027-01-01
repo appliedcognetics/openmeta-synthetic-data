@@ -1,0 +1,4 @@
+order_id,customer_id,order_date,region,revenue,currency
+1001,C001,2026-11-01,East,145.50,USD
+1002,C002,2026-11-02,West,89.00,USD
+1003,C001,2026-11-03,East,210.25,USD

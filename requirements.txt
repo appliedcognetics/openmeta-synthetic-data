@@ -1,0 +1,5 @@
+pyarrow==27.0.0
+deltalake==1.8.0
+duckdb==2.0.1
+reportlab==5.2.0
+pypdf==7.4.2

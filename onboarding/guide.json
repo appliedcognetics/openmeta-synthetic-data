@@ -1,0 +1,17 @@
+{
+  "kind": "document",
+  "name": "credit_review_guide",
+  "file": "review-guide.pdf",
+  "source": "https://raw.githubusercontent.com/appliedcognetics/openmeta-synthetic-data/main/uncataloged/credit-review/review-guide.pdf",
+  "description": "Fictional review rule for January 2026 requests. Compare post-request exposure with 10% of year-end equity in USD.",
+  "related": [
+    {
+      "kind": "table",
+      "fqn": "demo_credit.uploads.files.credit_accounts"
+    },
+    {
+      "kind": "table",
+      "fqn": "demo_credit.uploads.files.credit_requests"
+    }
+  ]
+}

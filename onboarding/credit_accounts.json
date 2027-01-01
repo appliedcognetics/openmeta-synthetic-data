@@ -1,0 +1,8 @@
+{
+  "kind": "csv",
+  "name": "credit_accounts",
+  "service": "demo_credit",
+  "file": "credit_accounts.csv",
+  "source": "https://raw.githubusercontent.com/appliedcognetics/openmeta-synthetic-data/main/uncataloged/credit-review/credit_accounts.csv",
+  "description": "Synthetic account-to-company mapping for the January 2026 exercise. One row per account."
+}

@@ -1,0 +1,30 @@
+name: openmeta-synthetic
+x-postgres: &postgres
+  image: postgres:17-alpine
+  entrypoint: ["/bin/sh", "-ec", "export POSTGRES_PASSWORD=$$(cat /proc/sys/kernel/random/uuid); exec docker-entrypoint.sh postgres"]
+  tmpfs:
+    - /var/lib/postgresql/data:size=256m
+  healthcheck:
+    test: ["CMD-SHELL", "psql -h 127.0.0.1 -U postgres -d $$POSTGRES_DB -c 'SELECT 1' >/dev/null"]
+    interval: 2s
+    timeout: 4s
+    retries: 30
+
+services:
+  finance:
+    <<: *postgres
+    environment:
+      POSTGRES_DB: finance
+    ports: ["127.0.0.1:${FINANCE_PORT:-55434}:5432"]
+    volumes:
+      - ./datasets/financial-services/v1:/data:ro
+      - ./postgres/finance.sql:/docker-entrypoint-initdb.d/01-finance.sql:ro
+      - ./postgres/analyst.sql:/docker-entrypoint-initdb.d/02-analyst.sql:ro
+  sales:
+    <<: *postgres
+    environment:
+      POSTGRES_DB: sample_analytics
+    ports: ["127.0.0.1:${SALES_PORT:-55433}:5432"]
+    volumes:
+      - ./datasets/sample.sql:/docker-entrypoint-initdb.d/01-sales.sql:ro
+      - ./postgres/analyst.sql:/docker-entrypoint-initdb.d/02-analyst.sql:ro

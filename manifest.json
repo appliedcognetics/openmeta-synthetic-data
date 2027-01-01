@@ -1,0 +1,294 @@
+{
+  "version": 1,
+  "synthetic": true,
+  "tables": [
+    {
+      "fqn": "synthetic_finance.demo.v1.synthetic_companies",
+      "product": "fin_synthetic_companies",
+      "rows": 20,
+      "columns": [
+        {
+          "name": "company_id",
+          "type": "string",
+          "description": "Synthetic join key shared with synthetic_companies; not a vendor or legal entity identifier."
+        },
+        {
+          "name": "company_name",
+          "type": "string",
+          "description": "Explicitly fictional company name."
+        },
+        {
+          "name": "sector",
+          "type": "string",
+          "description": "Illustrative sector category; not an industry-standard classification code."
+        },
+        {
+          "name": "country_code",
+          "type": "string",
+          "description": "Illustrative country code; every generated company uses US."
+        },
+        {
+          "name": "currency",
+          "type": "string",
+          "description": "Currency of amounts in this fixture; all rows use USD."
+        }
+      ],
+      "downloads": [
+        {
+          "path": "datasets/financial-services/v1/synthetic_companies.csv",
+          "url": "https://raw.githubusercontent.com/appliedcognetics/openmeta-synthetic-data/main/datasets/financial-services/v1/synthetic_companies.csv",
+          "bytes": 1061,
+          "sha256": "254d3b1af26c6a7fdfdd43de69144cde51974d31d3aa47b0180c04295bc8da21"
+        },
+        {
+          "path": "datasets/financial-services/v1/synthetic_companies.parquet",
+          "url": "https://raw.githubusercontent.com/appliedcognetics/openmeta-synthetic-data/main/datasets/financial-services/v1/synthetic_companies.parquet",
+          "bytes": 1847,
+          "sha256": "4049358d02e84669915e7b2117a2a5f326b4c90f62ffc67c6b52ab38273c8f83"
+        }
+      ]
+    },
+    {
+      "fqn": "synthetic_finance.demo.v1.synthetic_company_financials",
+      "product": "fin_synthetic_company_financials",
+      "rows": 160,
+      "columns": [
+        {
+          "name": "company_id",
+          "type": "string",
+          "description": "Synthetic join key shared with synthetic_companies; not a vendor or legal entity identifier."
+        },
+        {
+          "name": "period_end",
+          "type": "date32[day]",
+          "description": "Calendar quarter end. Income fields cover the quarter; balance-sheet fields are at period end."
+        },
+        {
+          "name": "currency",
+          "type": "string",
+          "description": "Currency of amounts in this fixture; all rows use USD."
+        },
+        {
+          "name": "revenue_usd",
+          "type": "int64",
+          "description": "Invented quarterly revenue in whole USD; not observed vendor or company data."
+        },
+        {
+          "name": "operating_income_usd",
+          "type": "int64",
+          "description": "Invented quarterly operating income in whole USD."
+        },
+        {
+          "name": "assets_usd",
+          "type": "int64",
+          "description": "Invented period-end assets in whole USD."
+        },
+        {
+          "name": "liabilities_usd",
+          "type": "int64",
+          "description": "Invented period-end liabilities in whole USD."
+        },
+        {
+          "name": "equity_usd",
+          "type": "int64",
+          "description": "Assets minus liabilities in whole USD, enforced by the generator."
+        }
+      ],
+      "downloads": [
+        {
+          "path": "datasets/financial-services/v1/synthetic_company_financials.csv",
+          "url": "https://raw.githubusercontent.com/appliedcognetics/openmeta-synthetic-data/main/datasets/financial-services/v1/synthetic_company_financials.csv",
+          "bytes": 11482,
+          "sha256": "baca9c88e685875c6a348164dc8e7cbbd51a2f4bf731141517a7d37a8777f5c7"
+        },
+        {
+          "path": "datasets/financial-services/v1/synthetic_company_financials.parquet",
+          "url": "https://raw.githubusercontent.com/appliedcognetics/openmeta-synthetic-data/main/datasets/financial-services/v1/synthetic_company_financials.parquet",
+          "bytes": 7736,
+          "sha256": "7a43dbdc6e547a004303a3d8564259a4c5487004e5d9f5afc3970ef7ceb6ff94"
+        }
+      ]
+    },
+    {
+      "fqn": "synthetic_finance.demo.v1.synthetic_corporate_loans",
+      "product": "fin_synthetic_corporate_loans",
+      "rows": 120,
+      "columns": [
+        {
+          "name": "loan_id",
+          "type": "string",
+          "description": "Unique synthetic loan identifier; no real account is represented."
+        },
+        {
+          "name": "company_id",
+          "type": "string",
+          "description": "Synthetic join key shared with synthetic_companies; not a vendor or legal entity identifier."
+        },
+        {
+          "name": "as_of_date",
+          "type": "date32[day]",
+          "description": "Fixed synthetic portfolio snapshot date: 2025-12-31."
+        },
+        {
+          "name": "sector",
+          "type": "string",
+          "description": "Illustrative sector category; not an industry-standard classification code."
+        },
+        {
+          "name": "currency",
+          "type": "string",
+          "description": "Currency of amounts in this fixture; all rows use USD."
+        },
+        {
+          "name": "outstanding_balance_usd",
+          "type": "int64",
+          "description": "Outstanding principal in whole USD; grouped sum on the summary table."
+        },
+        {
+          "name": "interest_rate_pct",
+          "type": "double",
+          "description": "Invented annual nominal rate in percentage points, not a decimal fraction."
+        },
+        {
+          "name": "days_past_due",
+          "type": "int64",
+          "description": "Invented overdue days; the demo defines delinquency as at least 30 days."
+        }
+      ],
+      "downloads": [
+        {
+          "path": "datasets/financial-services/v1/synthetic_corporate_loans.csv",
+          "url": "https://raw.githubusercontent.com/appliedcognetics/openmeta-synthetic-data/main/datasets/financial-services/v1/synthetic_corporate_loans.csv",
+          "bytes": 7541,
+          "sha256": "62e83d589e94b87cedafaf94934e8db61a85b10ba677cd13f34fdd2dca3c658d"
+        },
+        {
+          "path": "datasets/financial-services/v1/synthetic_corporate_loans.parquet",
+          "url": "https://raw.githubusercontent.com/appliedcognetics/openmeta-synthetic-data/main/datasets/financial-services/v1/synthetic_corporate_loans.parquet",
+          "bytes": 4971,
+          "sha256": "c7bcc09bccacea4b187d37f63199186fe2b46561f49b6788ed02d2bf8cedee0d"
+        }
+      ]
+    },
+    {
+      "fqn": "synthetic_finance.demo.v1.synthetic_loan_sector_summary",
+      "product": "fin_synthetic_loan_sector_summary",
+      "rows": 5,
+      "columns": [
+        {
+          "name": "as_of_date",
+          "type": "date32[day]",
+          "description": "Fixed synthetic portfolio snapshot date: 2025-12-31."
+        },
+        {
+          "name": "sector",
+          "type": "string",
+          "description": "Illustrative sector category; not an industry-standard classification code."
+        },
+        {
+          "name": "currency",
+          "type": "string",
+          "description": "Currency of amounts in this fixture; all rows use USD."
+        },
+        {
+          "name": "loan_count",
+          "type": "int64",
+          "description": "Number of synthetic loan rows in the date/sector/currency group."
+        },
+        {
+          "name": "outstanding_balance_usd",
+          "type": "int64",
+          "description": "Outstanding principal in whole USD; grouped sum on the summary table."
+        },
+        {
+          "name": "delinquent_balance_usd",
+          "type": "int64",
+          "description": "Sum of balances for loans at least 30 days past due, in whole USD."
+        },
+        {
+          "name": "delinquency_rate_pct",
+          "type": "double",
+          "description": "100 times delinquent balance divided by total balance, rounded to two decimals."
+        }
+      ],
+      "downloads": [
+        {
+          "path": "datasets/financial-services/v1/synthetic_loan_sector_summary.csv",
+          "url": "https://raw.githubusercontent.com/appliedcognetics/openmeta-synthetic-data/main/datasets/financial-services/v1/synthetic_loan_sector_summary.csv",
+          "bytes": 377,
+          "sha256": "cc57a8e900bde286bcf8ce1020ca80fbf6c7e7ed9853b33069f1b1172e3510f2"
+        },
+        {
+          "path": "datasets/financial-services/v1/synthetic_loan_sector_summary.parquet",
+          "url": "https://raw.githubusercontent.com/appliedcognetics/openmeta-synthetic-data/main/datasets/financial-services/v1/synthetic_loan_sector_summary.parquet",
+          "bytes": 2500,
+          "sha256": "eb0449d8707c58178bf587f1be24254ecb368f8a4dcbb0319a854734f98ed811"
+        }
+      ]
+    }
+  ],
+  "portfolio": [
+    {
+      "path": "datasets/financial-services/v1/portfolio.sqlite",
+      "url": "https://raw.githubusercontent.com/appliedcognetics/openmeta-synthetic-data/main/datasets/financial-services/v1/portfolio.sqlite",
+      "bytes": 40960,
+      "sha256": "f73091a1dd825bc2fb8e068b54c5b20d216a405b430095d4030d152ee3303e7a"
+    },
+    {
+      "path": "datasets/financial-services/v1/portfolio.duckdb",
+      "url": "https://raw.githubusercontent.com/appliedcognetics/openmeta-synthetic-data/main/datasets/financial-services/v1/portfolio.duckdb",
+      "bytes": 1323008,
+      "sha256": "b8b9e92e7c41b3d1ecb0bdd0eb83adb2b40e0b79700342112bbee3646fcf2f18"
+    }
+  ],
+  "delta": {
+    "table": "synthetic_corporate_loans",
+    "version": 0,
+    "archive": {
+      "path": "datasets/financial-services/v1/loans-delta.zip",
+      "url": "https://raw.githubusercontent.com/appliedcognetics/openmeta-synthetic-data/main/datasets/financial-services/v1/loans-delta.zip",
+      "bytes": 4111,
+      "sha256": "780fc75edbb6165aae7238ad971571fa2d3f3123f5c8b5300024f6530efa1cc7"
+    }
+  },
+  "examples": [
+    {
+      "path": "datasets/revenue.csv",
+      "url": "https://raw.githubusercontent.com/appliedcognetics/openmeta-synthetic-data/main/datasets/revenue.csv",
+      "bytes": 166,
+      "sha256": "9bd77402779169f1e312201754767e3c43e021d5cfb55c54c884467db9f88dc7"
+    },
+    {
+      "path": "datasets/catalog-agents/revenue-guide.md",
+      "url": "https://raw.githubusercontent.com/appliedcognetics/openmeta-synthetic-data/main/datasets/catalog-agents/revenue-guide.md",
+      "bytes": 389,
+      "sha256": "e4f23473aee8f0ad8ccab7548140bb326f2517c4869705b249e0edcbe496eff2"
+    },
+    {
+      "path": "datasets/sample.sql",
+      "url": "https://raw.githubusercontent.com/appliedcognetics/openmeta-synthetic-data/main/datasets/sample.sql",
+      "bytes": 635,
+      "sha256": "c08d59b9a6917d744b47b7dca9505ecb1c53e4889c84141d51afe7ea3e961b45"
+    }
+  ],
+  "onboardingCandidates": [
+    {
+      "path": "uncataloged/credit-review/credit_accounts.csv",
+      "url": "https://raw.githubusercontent.com/appliedcognetics/openmeta-synthetic-data/main/uncataloged/credit-review/credit_accounts.csv",
+      "bytes": 470,
+      "sha256": "8d1205a969fee96373ee9da7f258ac412d10c0410913419136045d5451131cc3"
+    },
+    {
+      "path": "uncataloged/credit-review/credit_requests.csv",
+      "url": "https://raw.githubusercontent.com/appliedcognetics/openmeta-synthetic-data/main/uncataloged/credit-review/credit_requests.csv",
+      "bytes": 353,
+      "sha256": "90d8a8325883080d3e6d5d5f6fe17660a6cf688129a18ca01626ddb64a7b41aa"
+    },
+    {
+      "path": "uncataloged/credit-review/review-guide.pdf",
+      "url": "https://raw.githubusercontent.com/appliedcognetics/openmeta-synthetic-data/main/uncataloged/credit-review/review-guide.pdf",
+      "bytes": 2458,
+      "sha256": "0594869ed111d148ab34118471590c5a46aa6d0ee8554145172ce95d34dc49ed"
+    }
+  ]
+}

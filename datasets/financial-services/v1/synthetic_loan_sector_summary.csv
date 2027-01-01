@@ -1,0 +1,6 @@
+as_of_date,sector,currency,loan_count,outstanding_balance_usd,delinquent_balance_usd,delinquency_rate_pct
+2025-12-31,Financial Services,USD,24,68216000,22330000,32.73
+2025-12-31,Healthcare,USD,24,62495000,14667000,23.47
+2025-12-31,Manufacturing,USD,24,61710000,33993000,55.09
+2025-12-31,Retail,USD,24,53156000,28494000,53.6
+2025-12-31,Technology,USD,24,66670000,33159000,49.74

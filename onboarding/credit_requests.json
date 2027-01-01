@@ -1,0 +1,8 @@
+{
+  "kind": "csv",
+  "name": "credit_requests",
+  "service": "demo_credit",
+  "file": "credit_requests.csv",
+  "source": "https://raw.githubusercontent.com/appliedcognetics/openmeta-synthetic-data/main/uncataloged/credit-review/credit_requests.csv",
+  "description": "Fictional USD requests on 2 January 2026. Join by account_id before measuring exposure."
+}
